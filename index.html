@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/LENOVO/Downloads/Telegram%20Desktop/title4.html -->
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geology Study Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --important: #dc2626;
+            --pair: #d97706;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .controls {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+        }
+
+        /* General Item Style */
+        .note-card {
+            background: var(--card);
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid #cbd5e1;
+        }
+
+        /* Important Style */
+        .note-card.is-important {
+            border-left-color: var(--important);
+        }
+
+        /* Pair Style */
+        .note-card.is-pair {
+            border-left-color: var(--pair);
+            background: #fffcf0;
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .pg-label {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .title-text {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .badge-important {
+            background: #fee2e2;
+            color: var(--important);
+        }
+
+        .badge-pair {
+            background: #fef3c7;
+            color: var(--pair);
+        }
+
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 12px 0;
+        }
+
+        .sub-info {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Geology MSc First Year First Semester</h1>
+            <p>To Study Titles</p>
+        </header>
+
+        <div class="controls">
+            <select id="majorSelector" onchange="updateView()">
+                <option value="">Choose a Module...</option>
+
+            </select>
+        </div>
+
+        <div id="notesList"></div>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA SECTION: UPDATE CONTENT HERE
+        // ==========================================
+        const STUDY_DATA = {
+            "GEOL 611 R Photogeology and Remote Sensing": [
+                { pg: "5-11", title: "Aerial Photo & Satellite Image", isImportant: true },
+                {
+                    isPair: true,
+                    p1: { pg: "27", title: "Lithological" },
+                    p2: { pg: "31", title: "Structural" }
+                },
+
+            ],
+            "GEOL 612 R Advande Paleontology": [
+                { pg: "17", title: "Element Types of Conodonts", isImportant: true },
+                {
+                    isPair: true,
+                    p1: { pg: "1", title: "Areas of Study" },
+                    p2: { pg: "2", title: "Application of Micropaleontology" }
+                },
+                {
+                    isPair: true,
+                    p1: { pg: "6", title: "Form and Shape of Foraminferal Tests" },
+                    p2: { pg: "8", title: "Types of Coiling" }
+                },
+                {
+                    isPair: true,
+                    p1: { pg: "13", title: "Classification According to Mode of Preservation" },
+                    p2: { pg: "13", title: "Classification According to Behavior" }
+                },
+                {
+                    isPair: true,
+                    p1: { pg: "5 and 6", title: "Page 5. Test of Foraminifera <br><br> Page 6. Morphology of Test" },
+                    p2: { pg: "12 and 10", title: "Page 12.Classification of bioturbation, based on destrubution of primary sedimentary structures <br><br> Page 10. Morphology of Trace Fossils" }
+                }
+            ],
+            "GEOL 613 R Advanced Structural Geology": [
+                { pg: "5", title: "Three types of Strain (Fig 2 & 3)", isImportant: true },
+                { pg: "8", title: "Faults and Tectonic Regimes<br>(OR)<br> Stress Direction and Types of Faults", isImportant: true },
+                { pg: "50 - 53", title: "Boudins and Boudinage (Ch 5)", isImportant: true },
+                { pg: "66 - 72", title: "Foliations and Lineations (Ch 7)<br> definitions, 1.Folding, 2.Shearing, 3.Flow of Magma", isImportant: true },
+                {
+                    isPair: true,
+                    p1: { pg: "41 and 74", title: "Page 41. Fold Related Microstructure <br><br> Page 74. Tectonic Classification" },
+                    p2: { pg: "14 and 43", title: "Page 14. The Concept of Structural Level <br><br> Page 43. Cleavage Bedding Relationship" }
+                }
+            ],
+            "GEOL 614 R Advanced Igneous Petrology": [
+                { pg: "2", title: "1.2 Scope of Igneous Petrology", isImportant: true },
+                { pg: "3", title: "1.3.1 Preliminary Classification" },
+                { pg: "5", title: "1.3.3 IUGS Classification of Volcanic and Hypabyssal Rocks", isImportant: true },
+                { pg: "12", title: "1.5.3 Structure in Hypabyssal Rocks" },
+                { pg: "145", title: "10.2.4 Geochemical Classification" },
+                { pg: "148", title: "10.3.2  Geochemistry of Peraluminous Leucogranites" }
+            ],
+            "GEOL 614 R Advanced Metamorphic Petrology": [
+
+            ]
+        };
+
+        // ==========================================
+        // RENDER LOGIC
+        // ==========================================
+        const selector = document.getElementById('majorSelector');
+        const display = document.getElementById('notesList');
+
+        // Populate Dropdown
+        Object.keys(STUDY_DATA).forEach(major => {
+            let opt = document.createElement('option');
+            opt.value = major;
+            opt.textContent = major;
+            selector.appendChild(opt);
+        });
+
+        function updateView() {
+            const selected = selector.value;
+            display.innerHTML = "";
+
+            if (!selected) return;
+
+            STUDY_DATA[selected].forEach(item => {
+                const card = document.createElement('div');
+
+                if (item.isPair) {
+                    card.className = 'note-card is-pair';
+                    card.innerHTML = `
+                    <div class="card-content">
+                        <div><span class="pg-label">Page. ${item.p1.pg}</span> <span class="title-text">${item.p1.title}</span></div>
+                        <div class="divider"></div>
+                        <div><span class="pg-label">Page. ${item.p2.pg}</span> <span class="title-text">${item.p2.title}</span></div>
+                        <div style="margin-top:8px"><span class="badge badge-pair">Study Pair</span> <span class="sub-info">(Select one from these)</span></div>
+                    </div>
+                `;
+                } else {
+                    card.className = `note-card ${item.isImportant ? 'is-important' : ''}`;
+                    card.innerHTML = `
+                    <div class="card-content">
+                        <span class="pg-label">Page ${item.pg}</span>
+                        <span class="title-text">
+                            ${item.title} 
+                            ${item.isImportant ? '<span class="badge badge-important">Important</span>' : ''}
+                        </span>
+                    </div>
+                `;
+                }
+                display.appendChild(card);
+            });
+        }
+    </script>
+
+
+
+</body>
+
+</html>
